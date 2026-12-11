@@ -7,7 +7,7 @@ export default function JobListPage() {
     const username = localStorage.getItem("username");
 
     useEffect(() => {
-        fetch(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/jobs`)
+        fetch("/api/jobs/")
         .then(res => res.json())
         .then(setJobs)
         .catch(err => console.error("Failed to fetch jobs:",err))

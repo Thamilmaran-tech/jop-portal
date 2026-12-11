@@ -5,7 +5,7 @@ import { NavLink } from 'react-router-dom';
 
 async function registerAction(_, formData) {
     const json = Object.fromEntries(formData);
-    const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/register`, {
+    const res = await fetch('/api/register/', {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

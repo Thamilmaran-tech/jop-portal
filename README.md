@@ -158,3 +158,37 @@ To contribute:
 
 If you found this project helpful, please give it a ⭐
 Let me know if you want **Level-2 features**, deployment setup, or advanced enhancements!
+
+## Deploy to Vercel (Frontend + Django API)
+
+This repository is configured as a Vercel multi-service project:
+
+- `frontend` (Vite) is public at `/`.
+- `backend` (Django) is public at `/api` and `/api/*`.
+- There are no service bindings: browser requests use same-origin `/api/...` URLs and the public rewrite routes them to Django.
+
+### Required Vercel setup
+
+1. Import this repository into Vercel as one project, keeping the repository root as the project root (the directory containing `vercel.json`).
+2. Add these environment variables for the backend service:
+   - `SECRET_KEY`: a new, long, randomly generated Django secret.
+   - `DEBUG`: `False`.
+   - `DATABASE_URL`: connection URL for a managed PostgreSQL database.
+   - `ALLOWED_HOSTS`: comma-separated hostnames if your deployment needs hosts beyond `.vercel.app`.
+3. Deploy.
+
+The backend uses local SQLite only when `DATABASE_URL` is absent. Do not use SQLite for production on Vercel: serverless filesystems are ephemeral and are not a persistent database. Configure managed PostgreSQL and provide its connection URL.
+
+### API routes
+
+- `GET /api/hello/`
+- `POST /api/register/`
+- `POST /api/login/`
+- `GET /api/jobs/`
+- `POST /api/apply/`
+
+Vercel Services rewrites preserve the request path, so Django routes include the `/api/` prefix.
+
+### Local development
+
+Run Django from `backend/` and Vite from `frontend/` in separate terminals. The browser API calls are relative `/api/...` paths; configure a Vite development proxy if you want these same paths to work through the Vite dev server.

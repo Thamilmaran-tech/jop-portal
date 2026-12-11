@@ -18,7 +18,7 @@ export default function ApplyJobPage() {
     // const json = Object.fromEntries(formData);
 
 
-    const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/apply`, {
+    const res = await fetch('/api/apply/', {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
