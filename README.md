@@ -38,16 +38,7 @@ Users can easily explore job opportunities while the backend securely handles au
 
 ## 🔧 Installation & Setup
 
-### ✅ 1. Clone the Repository
-
-```bash
-git clone https://github.com/jvlcode/job-portal.git
-cd job-portal
-```
-
----
-
-### 🧩 2. Backend Setup (Django)
+### 🧩 1. Backend Setup (Django)
 
 ```bash
 cd backend
